@@ -1,12 +1,22 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Card, CardContent, CardFooter, CardHeader } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Clock, Calendar } from 'lucide-react';
 
 export const BlogCard = ({ post }) => {
+  const navigate = useNavigate();
+  
+  const handleClick = () => {
+    navigate(`/blog/${post.id}`);
+  };
+  
   return (
-    <Card className="overflow-hidden transition-card hover:shadow-[var(--shadow-card-hover)] border-border bg-card group h-full flex flex-col">
+    <Card 
+      className="overflow-hidden transition-card hover:shadow-[var(--shadow-card-hover)] border-border bg-card group h-full flex flex-col cursor-pointer"
+      onClick={handleClick}
+    >
       <div className="relative overflow-hidden aspect-[16/10]">
         <img
           src={post.image}

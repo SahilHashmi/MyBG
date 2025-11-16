@@ -1,15 +1,21 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Search, Bell, User } from 'lucide-react';
 
 export const BlogHeader = () => {
+  const navigate = useNavigate();
+  
   return (
     <header className="sticky top-0 z-50 w-full border-b border-border bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between">
           <div className="flex items-center gap-8">
-            <div className="flex items-center gap-2">
+            <div 
+              className="flex items-center gap-2 cursor-pointer"
+              onClick={() => navigate('/')}
+            >
               <div className="h-8 w-8 rounded-lg bg-gradient-to-br from-accent to-accent-secondary flex items-center justify-center">
                 <span className="text-lg font-bold text-white">B</span>
               </div>
@@ -17,10 +23,10 @@ export const BlogHeader = () => {
             </div>
             
             <nav className="hidden md:flex items-center gap-6">
-              <a href="#" className="text-sm font-medium text-foreground hover:text-accent transition-colors">
+              <a href="/" className="text-sm font-medium text-foreground hover:text-accent transition-colors">
                 Home
               </a>
-              <a href="#" className="text-sm font-medium text-foreground hover:text-accent transition-colors">
+              <a href="/" className="text-sm font-medium text-foreground hover:text-accent transition-colors">
                 Blog
               </a>
               <a href="#" className="text-sm font-medium text-muted-foreground hover:text-accent transition-colors">
